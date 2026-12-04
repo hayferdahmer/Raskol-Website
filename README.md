@@ -7,7 +7,7 @@
 - `index.html` — главная страница (CSS, JS и большие фоновые изображения встроены в HTML).
 - `shop/index.html` — демонстрационная витрина и Чертог кейсов; `account/index.html` — демонстрационный личный кабинет.
 - `classes/` — страницы шести классов, каталог специализаций и эталонная страница специализации «Оружие».
-- `world/`, `factions/`, `systems/`, `map/`, `media/` — портал мира, королевства и вольные города, обзор игровых систем и переход к живой карте BlueMap.
+- `world/`, `factions/`, `systems/`, `map/`, `media/`, `real-estate/` — портал мира, королевства, игровые системы, карта, медиа и публичный каталог недвижимости Драгоса.
 - `rules.html`, `offer.html`, `privacy.html` — правила и временные страницы юридических документов. Оферта и политика конфиденциальности **не являются финальными юридическими документами**.
 
 ## Документация сайта
@@ -17,6 +17,7 @@
 - [`docs/HOMEPAGE_CONTENT.md`](docs/HOMEPAGE_CONTENT.md) — структура главной страницы и готовые тексты для блоков.
 - [`docs/WORLD_PORTAL_CONTENT.md`](docs/WORLD_PORTAL_CONTENT.md) — канонические сведения и редакционные ограничения портала мира.
 - [`docs/WEB_API_BRIDGE.md`](docs/WEB_API_BRIDGE.md) — архитектура безопасного read-only API между сервером и сайтом.
+- [`docs/REAL_ESTATE_CATALOG.md`](docs/REAL_ESTATE_CATALOG.md) — архитектура каталога недвижимости, публичные поля и план защищённой админ-панели.
 - [`docs/contracts/public-api-v1.json`](docs/contracts/public-api-v1.json) — пример публичного JSON-контракта v1.
 - [`docs/ENCYCLOPEDIA_ARCHITECTURE.md`](docs/ENCYCLOPEDIA_ARCHITECTURE.md) — модель данных и структура будущей игровой энциклопедии.
 - [`docs/CHARACTER_BUILDER.md`](docs/CHARACTER_BUILDER.md) — этапы и правила конструктора персонажа.
