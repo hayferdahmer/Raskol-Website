@@ -1,0 +1,10 @@
+version: 1
+categories:
+  - id: residence
+    label: Жильё
+  - id: estate
+    label: Усадьба
+  - id: commercial
+    label: Торговля и ремесло
+  - id: land
+    label: Участок
