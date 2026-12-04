@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raskolpro.play.ski/contracts/real-estate-public-v1.schema.json",
+  "title": "RASKOL Public Real Estate Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "properties"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": ["string", "null"], "format": "date-time" },
+    "source": { "const": "public-api-bridge" },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["publicId", "title", "status", "published"],
+        "properties": {
+          "publicId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 80 },
+          "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "description": { "type": "string", "maxLength": 500 },
+          "category": { "type": "string", "maxLength": 40 },
+          "categoryLabel": { "type": "string", "maxLength": 60 },
+          "status": { "enum": ["free", "occupied", "for-sale"] },
+          "salePrice": { "type": "number", "minimum": 0 },
+          "salePriceLabel": { "type": "string", "maxLength": 60 },
+          "cover": { "type": "string", "pattern": "^assets/real-estate/[a-z0-9-]+/[a-zA-Z0-9._-]+$" },
+          "coverAlt": { "type": "string", "maxLength": 160 },
+          "mapUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "published": { "type": "boolean" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "for-sale" } }, "required": ["status"] },
+            "then": {},
+            "else": {
+              "not": {
+                "anyOf": [
+                  { "required": ["salePrice"] },
+                  { "required": ["salePriceLabel"] }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
