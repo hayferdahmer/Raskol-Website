@@ -42,7 +42,9 @@ Do not deploy the example configuration as-is. The database ID is intentionally 
 3. Apply the migration to a non-production database first; inspect the schema and test rollback/recovery.
 4. Configure the secrets through Cloudflare's secret interface.
 5. Deploy to a staging Worker on its `workers.dev` hostname and verify the health endpoint.
-6. After security tests pass, connect the GitHub Pages frontend directly to that HTTPS `workers.dev` hostname. A custom domain remains optional.
+6. Temporarily set `BENCHMARK_TOKEN` as a Cloudflare secret, then invoke `POST /__internal/benchmark/pbkdf2` once for each candidate: `100000`, `300000` and `600000`. Inspect the Cloudflare CPU-time metric for each request; the returned wall-clock duration is not the CPU metric.
+7. Remove the `BENCHMARK_TOKEN` secret after measurement. If 600,000 iterations exceeds 10 ms CPU, do not reduce the work factor to force compatibility; stop and choose a different hosting/security architecture.
+8. Only after the benchmark passes and the complete authentication test suite passes should login/TOTP/session routes be implemented and the frontend connected.
 
 GitHub Pages is hosted at `https://hayferdahmer.github.io/Raskol-Website/`; the browser Origin is `https://hayferdahmer.github.io`, not the full path.
 
