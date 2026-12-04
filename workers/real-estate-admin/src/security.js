@@ -187,3 +187,13 @@ export const passwordHashPolicy = Object.freeze({
   saltBytes: 16,
   outputBytes: 32,
 });
+
+export async function benchmarkPbkdf2(iterations) {
+  if (![100_000, 300_000, PBKDF2_ITERATIONS].includes(iterations)) {
+    throw new Error("unsupported_benchmark_iterations");
+  }
+  const salt = new Uint8Array(16);
+  salt.fill(0x5a);
+  await derivePasswordHash("RASKOL-worker-benchmark-password", "benchmark-only-pepper-value-32-bytes-min", salt, iterations);
+  return { algorithm: "PBKDF2-HMAC-SHA-256", iterations };
+}
