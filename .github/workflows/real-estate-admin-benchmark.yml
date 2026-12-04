@@ -87,10 +87,10 @@ jobs:
           echo "end=$end" >> "$GITHUB_OUTPUT"
           if [ "$status" = "200" ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; echo "HTTP status: $status"; fi
       - name: Allow Cloudflare analytics to settle
-        if: always()
+        if: always() && steps.host.outcome == 'success'
         run: sleep 90
       - name: Read Cloudflare CPU-time metrics and enforce the 10 ms limit
-        if: always()
+        if: always() && steps.host.outcome == 'success'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
