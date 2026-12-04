@@ -62,11 +62,18 @@ export default {
       if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
         return json({ error: "unsupported_media_type" }, 415, origin);
       }
-      const length = Number(request.headers.get("content-length") || 0);
-      if (length > 128) return json({ error: "payload_too_large" }, 413, origin);
+      let rawBody;
+      try {
+        rawBody = await request.text();
+      } catch {
+        return json({ error: "invalid_json" }, 400, origin);
+      }
+      if (new TextEncoder().encode(rawBody).length > 128) {
+        return json({ error: "payload_too_large" }, 413, origin);
+      }
       let body;
       try {
-        body = await request.json();
+        body = JSON.parse(rawBody);
       } catch {
         return json({ error: "invalid_json" }, 400, origin);
       }
