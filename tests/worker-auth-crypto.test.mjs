@@ -55,3 +55,10 @@ test("Worker entrypoint is a valid ES module and keeps auth routes disabled", as
   const payload = await response.json();
   assert.equal(payload.error, "not_found");
 });
+
+test("Worker entrypoint is a valid ES module and keeps auth routes disabled", async () => {
+  const response = await worker.fetch(new Request("https://worker.example/api/admin/v1/login", { method: "POST" }), {}, {});
+  assert.equal(response.status, 404);
+  const payload = await response.json();
+  assert.equal(payload.error, "not_found");
+});
