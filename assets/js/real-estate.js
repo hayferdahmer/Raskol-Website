@@ -38,7 +38,9 @@
       const price = item.status === 'for-sale' && Number.isFinite(item.salePrice)
         ? `<span class="re-price">${safe(item.salePriceLabel || item.salePrice)}</span>`
         : '<span>Цена не публикуется</span>';
-      const image = item.cover
+      const validCover = typeof item.cover === 'string' && /^assets\/real-estate\/[a-z0-9-]+\/[a-zA-Z0-9._-]+$/.test(item.cover);
+      const validMapUrl = typeof item.mapUrl === 'string' && /^https:\/\//i.test(item.mapUrl);
+      const image = validCover
         ? `<img src="../${safe(item.cover)}" alt="${safe(item.coverAlt || item.title)}" loading="lazy">`
         : '<div class="re-image-placeholder" aria-hidden="true">✧</div>';
       return `<article class="re-card">
@@ -46,7 +48,7 @@
         <div class="re-card-body">
           <div class="re-card-top"><div><h3>${safe(item.title)}</h3><div class="re-category">${safe(item.categoryLabel || 'Недвижимость')}</div></div></div>
           <p class="re-description">${safe(item.description || 'Описание объекта готовится.')}</p>
-          <div class="re-card-foot"><span>${price}</span>${item.mapUrl ? `<a class="re-card-link" href="${safe(item.mapUrl)}" target="_blank" rel="noopener noreferrer">На карте ↗</a>` : '<span>Карта готовится</span>'}</div>
+          <div class="re-card-foot"><span>${price}</span>${validMapUrl ? `<a class="re-card-link" href="${safe(item.mapUrl)}" target="_blank" rel="noopener noreferrer">На карте ↗</a>` : '<span>Карта готовится</span>'}</div>
         </div>
       </article>`;
     }).join('');
