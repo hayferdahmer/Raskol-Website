@@ -25,7 +25,7 @@ function equalBytes(left, right) {
 }
 
 export function randomBytes(length = 32) {
-  if (!Number.isInteger(length) || length < 16 || length > 128) {
+  if (!Number.isInteger(length) || length < 12 || length > 128) {
     throw new Error("invalid_random_length");
   }
   return crypto.getRandomValues(new Uint8Array(length));
