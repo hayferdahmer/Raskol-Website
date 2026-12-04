@@ -1,0 +1,17 @@
+# Шаблон редакционной записи. Не является реальным игровым объектом.
+schemaVersion: 1
+publicId: dragos-example
+published: false
+title: ""
+description: ""
+category: residence
+categoryLabel: Жильё
+cover: assets/real-estate/dragos-example/cover.webp
+coverAlt: ""
+gallery: []
+map:
+  # Публичная ручная привязка, не игровые координаты/геометрия регионов.
+  mode: marker
+  label: ""
+  # Значения задаются после согласования безопасной системы координат BlueMap.
+  position: null
