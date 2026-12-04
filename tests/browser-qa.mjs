@@ -11,7 +11,7 @@ const routes=[
   '/classes/','/classes/hunter.html','/classes/mage.html','/classes/priest.html',
   '/classes/rogue.html','/classes/warlock.html','/classes/warrior.html',
   '/classes/specializations.html','/classes/specializations/arms.html',
-  '/shop/','/account/','/support/','/offer.html','/privacy.html','/rules.html'
+  '/shop/','/account/','/support/','/real-estate/admin-preview/','/offer.html','/privacy.html','/rules.html'
 ];
 const viewports=[{width:1440,height:1000,name:'desktop'},{width:768,height:1024,name:'tablet'},{width:390,height:844,name:'mobile'},{width:320,height:720,name:'small-mobile'}];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2'};
