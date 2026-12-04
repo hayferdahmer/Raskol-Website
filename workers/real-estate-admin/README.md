@@ -14,7 +14,9 @@ This Worker is isolated from GitHub Pages and is intended to provide the server-
 
 ## Current implementation
 
-- `src/index.js`: strict-origin CORS handling and a D1 readiness endpoint at `GET /api/admin/v1/health`.
+- `src/index.js`: strict-origin CORS handling, a D1 readiness endpoint at `GET /api/admin/v1/health`, and a disabled-by-default benchmark route guarded by `BENCHMARK_TOKEN`.
+- `src/security.js`: Web Crypto primitives for password hashing, TOTP, AES-GCM TOTP-secret encryption, opaque tokens and SHA-256 token digests.
+- `tests/worker-auth-crypto.test.mjs`: deterministic checks for password verification, RFC 6238 TOTP, AES-GCM user binding and token digests.
 - `migrations/0001_initial.sql`: D1 tables for staff, invitations, hashed sessions, recovery codes and append-only audit events.
 - `wrangler.example.jsonc`: deployment template; copy it to `wrangler.jsonc` only after creating the D1 database and replacing the database ID.
 
