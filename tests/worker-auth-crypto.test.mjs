@@ -47,6 +47,8 @@ test("TOTP secret generation and RFC 6238 SHA-1 test vector", async () => {
     assert.equal(await verifyTotp(rfcSecret, code, timestamp, 0), true, `RFC 6238 vector at ${timestamp}`);
   }
   assert.equal(await verifyTotp(rfcSecret, "287083", 59_000, 0), false);
+  assert.equal(await verifyTotp(rfcSecret, "287082", 59_000, 3), false);
+  assert.equal(await verifyTotp(rfcSecret, "287082", -1, 0), false);
   assert.equal(await verifyTotp(rfcSecret, "287082", 59_000 + 30_000, 1), true);
 });
 
