@@ -11,7 +11,7 @@ const routes=[
   '/classes/','/classes/hunter.html','/classes/mage.html','/classes/priest.html',
   '/classes/rogue.html','/classes/warlock.html','/classes/warrior.html',
   '/classes/specializations.html','/classes/specializations/arms.html',
-  '/shop/','/account/','/support/','/offer.html','/privacy.html','/rules.html'
+  '/shop/','/account/','/support/','/real-estate/admin-preview/','/offer.html','/privacy.html','/rules.html'
 ];
 const viewports=[{width:1440,height:1000,name:'desktop'},{width:768,height:1024,name:'tablet'},{width:390,height:844,name:'mobile'},{width:320,height:720,name:'small-mobile'}];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp3':'audio/mpeg','.ogg':'audio/ogg','.woff2':'font/woff2'};
@@ -200,6 +200,26 @@ try{
   report.interactions.push({name:'mobile player starts compact and expands on demand',passed:mobilePlayerOk});
   if(!mobilePlayerOk)report.runtimeErrors.push({route:'/classes/hunter.html',message:'Mobile player compact default or expand control failed'});
   await mobilePlayerContext.close();
+
+  // Демонстрационная админ-панель: навигация, экран входа и явный запрет сохранения.
+  const adminContext=await browser.newContext({viewport:{width:1440,height:960}});
+  const admin=await adminContext.newPage();
+  await admin.goto('http://127.0.0.1:4173/real-estate/admin-preview/',{waitUntil:'domcontentloaded'});
+  await admin.locator('[data-view="properties"]').click();
+  const propertiesVisible=await admin.locator('[data-panel="properties"]').evaluate(el=>getComputedStyle(el).display!=='none');
+  await admin.locator('[data-view="editorial"]').click();
+  const editorVisible=await admin.locator('[data-panel="editorial"]').evaluate(el=>getComputedStyle(el).display!=='none');
+  await admin.locator('#ap-login-open').click();
+  const loginVisible=await admin.locator('#ap-login').isVisible();
+  await admin.locator('#ap-demo-login input[type="email"]').fill('demo@example.com');
+  await admin.locator('#ap-demo-login input[type="password"]').fill('not-a-real-password');
+  await admin.locator('#ap-demo-login input[autocomplete="one-time-code"]').fill('123456');
+  await admin.locator('#ap-demo-login button[type="submit"]').click();
+  const demoNotice=await admin.locator('#ap-toast').innerText();
+  const adminOk=propertiesVisible&&editorVisible&&loginVisible&&demoNotice.includes('только макет');
+  report.interactions.push({name:'admin preview navigation and nonfunctional demo login disclosure',passed:adminOk});
+  if(!adminOk)report.runtimeErrors.push({route:'/real-estate/admin-preview/',message:'Admin preview navigation or demo-only login disclosure failed',details:{propertiesVisible,editorVisible,loginVisible,demoNotice}});
+  await adminContext.close();
 } finally {
   await browser.close();
   await new Promise(resolveClose=>server.close(resolveClose));

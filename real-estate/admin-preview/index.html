@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090709">
+<meta name="description" content="Демонстрационный макет административной панели каталога недвижимости РАСКОЛА.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/atmosphere.css">
+<link rel="stylesheet" href="../../assets/css/brand.css">
+<link rel="stylesheet" href="../../assets/css/site-ui.css">
+<link rel="stylesheet" href="admin-preview.css">
+<title>Администрирование недвижимости · RASKOL</title>
+</head>
+<body class="admin-preview">
+<a class="rsk-skip-link" href="#main-content">Перейти к содержимому</a>
+<div class="ap-demo-ribbon"><span class="ap-pulse"></span> ДЕМО-РЕЖИМ · ДАННЫЕ УЧЕБНЫЕ · ИЗМЕНЕНИЯ НЕ СОХРАНЯЮТСЯ</div>
+<div class="ap-shell">
+<aside class="ap-sidebar">
+  <a class="ap-brand" href="../../index.html"><img src="../../assets/images/raskol-crest.webp" class="rsk-brand-crest" alt="Герб РАСКОЛА"><span>РАСКОЛ<small>ДВЕ КОРОНЫ</small></span></a>
+  <div class="ap-side-caption">УПРАВЛЕНИЕ</div>
+  <nav class="ap-nav" aria-label="Разделы панели">
+    <button class="ap-nav-item is-active" data-view="overview"><span>⌂</span> Обзор</button>
+    <button class="ap-nav-item" data-view="properties"><span>⌑</span> Недвижимость <i>12</i></button>
+    <button class="ap-nav-item" data-view="editorial"><span>✎</span> Оформление</button>
+    <button class="ap-nav-item" data-view="staff"><span>♙</span> Сотрудники</button>
+    <button class="ap-nav-item" data-view="audit"><span>◷</span> Журнал действий</button>
+  </nav>
+  <div class="ap-sidebar-bottom">
+    <div class="ap-profile"><div class="ap-avatar">В</div><div><strong>Владелец</strong><small>owner · демонстрация</small></div><span class="ap-online"></span></div>
+    <a href="../../real-estate/" class="ap-public-link">Открыть публичный каталог ↗</a>
+    <a href="../../index.html" class="ap-back-link">← На сайт RASKOL</a>
+  </div>
+</aside>
+<main id="main-content" class="ap-main">
+  <header class="ap-topbar">
+    <div><div class="ap-breadcrumb">RASKOL <span>/</span> ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1 id="ap-page-title">Обзор</h1></div>
+    <div class="ap-top-actions"><span class="ap-api-state"><i></i> API не подключён</span><button class="ap-login-open" id="ap-login-open" type="button">Экран входа <span>↗</span></button></div>
+  </header>
+  <section class="ap-view is-visible" data-panel="overview">
+    <div class="ap-welcome"><div><span class="ap-kicker">РЕЕСТР ДРАГОСА · АДМИНИСТРИРОВАНИЕ</span><h2>Порядок начинается<br>с деталей.</h2><p>Редакционное управление публичным каталогом недвижимости. Игровые владения, цены и статусы поступают из Minecraft и здесь не редактируются.</p></div><div class="ap-welcome-seal"><span>R</span><small>DRAGOS<br>REGISTER</small></div></div>
+    <div class="ap-stats">
+      <article class="ap-stat"><span>ВСЕ ОБЪЕКТЫ</span><strong>128</strong><small>В игровом реестре</small><b>↗</b></article>
+      <article class="ap-stat"><span>ОТКРЫТЫ ДЛЯ ПОКУПКИ</span><strong>09</strong><small>Игровой статус</small><b>◇</b></article>
+      <article class="ap-stat"><span>ОФОРМЛЕНИЕ ГОТОВО</span><strong>84%</strong><small>108 из 128 записей</small><b>⌁</b></article>
+      <article class="ap-stat"><span>ТРЕБУЮТ ВНИМАНИЯ</span><strong>04</strong><small>Нет описания или изображения</small><b>!</b></article>
+    </div>
+    <div class="ap-overview-grid">
+      <section class="ap-panel"><div class="ap-panel-head"><div><span class="ap-kicker">ПОСЛЕДНИЕ ИЗМЕНЕНИЯ</span><h3>Редакционная история</h3></div><button class="ap-text-button" data-go="audit">Весь журнал ↗</button></div>
+        <div class="ap-activity"><span class="ap-activity-icon">✎</span><div><strong>Обновлено описание · Дом у Южных ворот</strong><small>Редактор · 12 минут назад</small></div><em>Сохранено</em></div>
+        <div class="ap-activity"><span class="ap-activity-icon">⌖</span><div><strong>Изменена привязка к BlueMap · Усадьба Роз</strong><small>Администратор · 1 час назад</small></div><em>Сохранено</em></div>
+        <div class="ap-activity"><span class="ap-activity-icon">▧</span><div><strong>Добавлено изображение · Торговый двор</strong><small>Владелец · Вчера</small></div><em>Опубликовано</em></div>
+      </section>
+      <section class="ap-panel ap-checklist"><div class="ap-panel-head"><div><span class="ap-kicker">СОСТОЯНИЕ СИСТЕМЫ</span><h3>Контроль публикации</h3></div><span class="ap-demo-tag">DEMO</span></div>
+        <div class="ap-check"><i class="ok">✓</i><span>Игровой API</span><b>Не подключён</b></div>
+        <div class="ap-check"><i class="ok">✓</i><span>Редакционный каталог</span><b>Макет</b></div>
+        <div class="ap-check"><i class="wait">!</i><span>BlueMap HTTPS</span><b>Ожидает</b></div>
+        <div class="ap-check"><i class="wait">!</i><span>Авторизация и 2FA</span><b>В разработке</b></div>
+      </section>
+    </div>
+    <section class="ap-panel ap-table-panel"><div class="ap-panel-head"><div><span class="ap-kicker">РЕЕСТР</span><h3>Недавно просмотренные объекты</h3></div><button class="ap-primary" data-go="properties">Все объекты <span>→</span></button></div>
+      <div class="ap-table-wrap" role="region" aria-label="Таблица недавно просмотренных объектов" tabindex="0"><table class="ap-table"><thead><tr><th>ОБЪЕКТ</th><th>КАТЕГОРИЯ</th><th>ИГРОВОЙ СТАТУС</th><th>ОФОРМЛЕНИЕ</th><th></th></tr></thead><tbody>
+      <tr><td><strong>Дом у Южных ворот</strong><small>DRG-00128</small></td><td>Жилой дом</td><td><span class="ap-status free">Свободно</span></td><td><span class="ap-progress"><i style="width:100%"></i></span> 100%</td><td>⋯</td></tr>
+      <tr><td><strong>Усадьба Роз</strong><small>DRG-00104</small></td><td>Усадьба</td><td><span class="ap-status sale">На продаже</span></td><td><span class="ap-progress"><i style="width:80%"></i></span> 80%</td><td>⋯</td></tr>
+      <tr><td><strong>Торговый двор</strong><small>DRG-00087</small></td><td>Коммерция</td><td><span class="ap-status occupied">Занято</span></td><td><span class="ap-progress"><i style="width:60%"></i></span> 60%</td><td>⋯</td></tr>
+      </tbody></table></div>
+    </section>
+  </section>
+  <section class="ap-view" data-panel="properties">
+    <div class="ap-section-intro"><div><span class="ap-kicker">ИГРОВОЙ РЕЕСТР + РЕДАКЦИОННЫЙ СЛОЙ</span><h2>Объекты недвижимости</h2><p>Игровые поля доступны только для просмотра. Редактируйте описание, изображения, категорию и подпись на карте.</p></div><button class="ap-primary" id="ap-new-property">＋ Новая редакционная запись</button></div>
+    <div class="ap-filterbar"><input type="search" placeholder="Поиск по названию или ID" aria-label="Поиск объектов"><select aria-label="Категория"><option>Все категории</option><option>Жилые дома</option><option>Усадьбы</option><option>Коммерция</option></select><select aria-label="Статус"><option>Все статусы</option><option>Свободно</option><option>Занято</option><option>На продаже</option></select></div>
+    <div class="ap-property-list">
+      <article class="ap-property-row"><div class="ap-property-thumb thumb-one">⌂</div><div class="ap-property-name"><strong>Дом у Южных ворот</strong><small>DRG-00128 · Жилой дом</small></div><span class="ap-status free">Свободно</span><span class="ap-editorial-state ready">Оформлено</span><button class="ap-edit" data-edit="Дом у Южных ворот">Редактировать ↗</button></article>
+      <article class="ap-property-row"><div class="ap-property-thumb thumb-two">♜</div><div class="ap-property-name"><strong>Усадьба Роз</strong><small>DRG-00104 · Усадьба</small></div><span class="ap-status sale">На продаже</span><span class="ap-editorial-state partial">Нужна подпись</span><button class="ap-edit" data-edit="Усадьба Роз">Редактировать ↗</button></article>
+      <article class="ap-property-row"><div class="ap-property-thumb thumb-three">▤</div><div class="ap-property-name"><strong>Торговый двор</strong><small>DRG-00087 · Коммерция</small></div><span class="ap-status occupied">Занято</span><span class="ap-editorial-state partial">Нет описания</span><button class="ap-edit" data-edit="Торговый двор">Редактировать ↗</button></article>
+    </div>
+    <div class="ap-note"><b>Граница ответственности</b><span>Владелец, цена, статус продажи, размеры и ограничения приходят из игрового API. Поля заблокированы для редактирования на сайте.</span></div>
+  </section>
+  <section class="ap-view" data-panel="editorial">
+    <div class="ap-section-intro"><div><span class="ap-kicker">РЕДАКЦИОННЫЙ СЛОЙ</span><h2>Оформление объекта</h2><p>Контент, который управляется сайтом и хранится в GitHub-репозитории.</p></div><span class="ap-draft-label">ЧЕРНОВИК · DEMO</span></div>
+    <div class="ap-editor-grid"><div class="ap-panel ap-form-panel"><label>Название объекта<input value="Усадьба Роз"></label><label>Категория<select><option>Усадьба</option><option>Жилой дом</option><option>Коммерция</option></select></label><label>Краткое описание<textarea rows="4">Старинная усадьба на тихой улице Драгоса. Каменный фасад, внутренний двор и сад.</textarea></label><label>Подпись на карте<input value="Усадьба Роз"></label><label>Публичный адрес изображения<input value="assets/real-estate/DRG-00104/estate-main.webp"></label><div class="ap-form-actions"><button class="ap-primary" id="ap-demo-save">Сохранить черновик</button><button class="ap-secondary" data-go="properties">Отмена</button></div></div>
+    <aside class="ap-panel ap-preview-card"><span class="ap-kicker">ПРЕДПРОСМОТР КАРТОЧКИ</span><div class="ap-property-art">♜</div><h3>Усадьба Роз</h3><span class="ap-category">УСАДЬБА · ДРАГОС</span><p>Старинная усадьба на тихой улице Драгоса. Каменный фасад, внутренний двор и сад.</p><div class="ap-preview-meta"><span>Статус</span><b>На продаже</b></div><div class="ap-preview-meta"><span>Цена из игры</span><b>1 250 имп.</b></div></aside></div>
+  </section>
+  <section class="ap-view" data-panel="staff">
+    <div class="ap-section-intro"><div><span class="ap-kicker">ДОСТУП И ПОЛНОМОЧИЯ</span><h2>Сотрудники</h2><p>Приглашения одноразовые. Для каждой учётной записи обязательна TOTP-аутентификация.</p></div><button class="ap-primary" id="ap-invite">＋ Пригласить сотрудника</button></div>
+    <div class="ap-staff-list"><div class="ap-staff-row"><div class="ap-avatar">В</div><div><strong>Владелец проекта</strong><small>owner@raskol.example · Владелец</small></div><span class="ap-role owner">ВЛАДЕЛЕЦ</span><span class="ap-2fa">2FA включена</span></div><div class="ap-staff-row"><div class="ap-avatar">А</div><div><strong>Администратор</strong><small>admin@raskol.example · Администратор</small></div><span class="ap-role admin">АДМИНИСТРАТОР</span><span class="ap-2fa">2FA включена</span></div><div class="ap-staff-row"><div class="ap-avatar">Р</div><div><strong>Редактор каталога</strong><small>editor@raskol.example · Редактор</small></div><span class="ap-role editor">РЕДАКТОР</span><span class="ap-2fa">2FA включена</span></div></div>
+    <div class="ap-panel ap-permissions"><span class="ap-kicker">МАТРИЦА ДОСТУПА</span><h3>Полномочия ролей</h3><div class="ap-perm-row"><span>Редактирование описаний и изображений</span><b>Все роли</b></div><div class="ap-perm-row"><span>Привязка объектов к BlueMap</span><b>Все роли</b></div><div class="ap-perm-row"><span>Публикация и снятие с публикации</span><b>Владелец · Администратор</b></div><div class="ap-perm-row"><span>Управление сотрудниками и API</span><b>Владелец · Администратор</b></div><div class="ap-perm-row locked"><span>Игровой владелец, цена и ограничения</span><b>Недоступно всем ролям</b></div></div>
+  </section>
+  <section class="ap-view" data-panel="audit">
+    <div class="ap-section-intro"><div><span class="ap-kicker">НЕИЗМЕНЯЕМЫЙ ЖУРНАЛ</span><h2>История действий</h2><p>События безопасности и публикаций. Секреты, пароли и коды подтверждения не записываются.</p></div><span class="ap-draft-label">APPEND-ONLY · DEMO</span></div>
+    <div class="ap-panel ap-audit"><div class="ap-audit-row"><time>12:42:08</time><b>EDITORIAL_UPDATE</b><span>Изменено описание DRG-00128</span><small>editor@raskol.example</small><em>Успешно</em></div><div class="ap-audit-row"><time>11:58:31</time><b>MAP_BINDING_UPDATE</b><span>Обновлена привязка DRG-00104</span><small>admin@raskol.example</small><em>Успешно</em></div><div class="ap-audit-row"><time>10:14:52</time><b>LOGIN_2FA_SUCCESS</b><span>Вход подтверждён TOTP</span><small>owner@raskol.example</small><em>Успешно</em></div><div class="ap-audit-row"><time>09:02:17</time><b>PUBLISH_PROPERTY</b><span>Опубликована запись DRG-00087</span><small>owner@raskol.example</small><em>Успешно</em></div></div>
+  </section>
+  <footer class="ap-footer">RASKOL · TWO CROWNS <span>ПАНЕЛЬ УПРАВЛЕНИЯ · ДЕМО-МАКЕТ</span></footer>
+</main>
+</div>
+<div class="ap-login-overlay" id="ap-login" hidden>
+  <section class="ap-login-card" role="dialog" aria-modal="true" aria-labelledby="ap-login-title">
+    <button class="ap-login-close" id="ap-login-close" aria-label="Закрыть" type="button">×</button>
+    <img src="../../assets/images/raskol-crest.webp" alt="" width="58" height="66">
+    <span class="ap-kicker">ЗАЩИЩЁННЫЙ ДОСТУП</span><h2 id="ap-login-title">Вход в архив</h2><p>Доступ только по приглашению. Каждая учётная запись защищена двухфакторной аутентификацией.</p>
+    <form id="ap-demo-login"><label>Электронная почта<input type="email" placeholder="name@example.com" autocomplete="username"></label><label>Пароль<input type="password" placeholder="Пароль" autocomplete="current-password"></label><label>Код подтверждения TOTP<input inputmode="numeric" maxlength="6" placeholder="000 000" autocomplete="one-time-code"></label><button class="ap-primary" type="submit">Продолжить <span>→</span></button></form>
+    <small class="ap-login-disclaimer">Демонстрационная форма. Вход не выполняется, данные никуда не отправляются.</small>
+  </section>
+</div>
+<div class="ap-toast" id="ap-toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/atmosphere.js" defer></script>
+<script src="../../assets/js/site-ui.js" defer></script>
+<script src="admin-preview.js" defer></script>
+</body></html>
