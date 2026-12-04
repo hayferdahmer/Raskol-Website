@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Run site smoke tests
         run: node tests/site-smoke.mjs
+      - name: Run Worker authentication crypto tests
+        run: node --test tests/worker-auth-crypto.test.mjs
 
   browser:
     name: Responsive browser and accessibility QA
