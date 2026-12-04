@@ -14,7 +14,9 @@ This Worker is isolated from GitHub Pages and is intended to provide the server-
 
 ## Current implementation
 
-- `src/index.js`: strict-origin CORS handling and a D1 readiness endpoint at `GET /api/admin/v1/health`.
+- `src/index.js`: strict-origin CORS handling, a D1 readiness endpoint at `GET /api/admin/v1/health`, and a disabled-by-default benchmark route guarded by `BENCHMARK_TOKEN`.
+- `src/security.js`: Web Crypto primitives for password hashing, TOTP, AES-GCM TOTP-secret encryption, opaque tokens and SHA-256 token digests.
+- `tests/worker-auth-crypto.test.mjs`: deterministic checks for password verification, RFC 6238 TOTP, AES-GCM user binding and token digests.
 - `migrations/0001_initial.sql`: D1 tables for staff, invitations, hashed sessions, recovery codes and append-only audit events.
 - `wrangler.example.jsonc`: deployment template; copy it to `wrangler.jsonc` only after creating the D1 database and replacing the database ID.
 
@@ -40,13 +42,45 @@ Do not deploy the example configuration as-is. The database ID is intentionally 
 3. Apply the migration to a non-production database first; inspect the schema and test rollback/recovery.
 4. Configure the secrets through Cloudflare's secret interface.
 5. Deploy to a staging Worker on its `workers.dev` hostname and verify the health endpoint.
-6. After security tests pass, connect the GitHub Pages frontend directly to that HTTPS `workers.dev` hostname. A custom domain remains optional.
+6. Temporarily set `BENCHMARK_TOKEN` as a Cloudflare secret, then invoke `POST /__internal/benchmark/pbkdf2` once for each candidate: `100000`, `300000` and `600000`. Inspect the Cloudflare CPU-time metric for each request; the returned wall-clock duration is not the CPU metric.
+7. Remove the `BENCHMARK_TOKEN` secret after measurement. If 600,000 iterations exceeds 10 ms CPU, do not reduce the work factor to force compatibility; stop and choose a different hosting/security architecture.
+8. Only after the benchmark passes and the complete authentication test suite passes should login/TOTP/session routes be implemented and the frontend connected.
 
 GitHub Pages is hosted at `https://hayferdahmer.github.io/Raskol-Website/`; the browser Origin is `https://hayferdahmer.github.io`, not the full path.
 
-## Security requirements for the next implementation stage
+## One-click free staging deployment
 
-- Argon2id password hashing with a reviewed implementation and explicit memory/time parameters.
+The repository includes two manual GitHub Actions workflows:
+
+1. `.github/workflows/real-estate-admin-staging.yml` creates or reuses the free D1 database, applies the SQL migration, deploys the Worker to `workers.dev`, configures the temporary benchmark secret and checks the health endpoint.
+2. `.github/workflows/real-estate-admin-benchmark.yml` sends one request at each of 100,000, 300,000 and 600,000 PBKDF2 iterations, with separate analytics windows, then queries Cloudflare GraphQL for CPU P50/P99. It does not use wall-clock response time for the decision. A candidate passes only with request data, no invocation errors, sample interval ≤ 1 and CPU P99 below 10 ms.
+
+Before running either workflow:
+
+- Enable the free `workers.dev` subdomain in Cloudflare Dashboard → Workers & Pages.
+- Create a Cloudflare API token with Account permissions: **Workers Scripts: Edit**, **D1: Edit**, and **Account Settings: Read**, and **Account Analytics: Read** for the GraphQL CPU metrics. Do not use a Global API Key.
+- In GitHub repository Settings → Secrets and variables → Actions, add:
+  - `CLOUDFLARE_API_TOKEN` — the API token above;
+  - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID;
+  - `BENCHMARK_TOKEN` — a random high-entropy token (at least 32 characters). Generate it privately; never paste it into chat or commit it.
+- Run Actions → Deploy real-estate admin staging Worker → Run workflow.
+- After the deployment succeeds, run Actions → Benchmark PBKDF2 on Workers Free → Run workflow.
+
+The staging workflow provisions only the named staging D1 database and the named staging Worker. It does not configure a custom domain, paid service, production authentication or public-site API integration. The generated Wrangler config is temporary and is not committed. The benchmark workflow queries the Cloudflare Workers Invocations Adaptive dataset; see the [official Workers Metrics GraphQL guide](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/) and [Analytics token permissions](https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/api-token-auth/).
+
+After the measurement, remove the `BENCHMARK_TOKEN` secret from Cloudflare Worker settings and GitHub repository secrets. Keep the staging Worker and D1 only if you want to continue using them; delete them from Cloudflare Dashboard if you do not.
+
+## Authentication implementation status
+
+- Password hashing candidate: PBKDF2-HMAC-SHA-256, 600,000 iterations, 16-byte random salt, 256-bit output, plus a server-side pepper.
+- The 600,000-iteration candidate follows the OWASP PBKDF2 work factor published for environments requiring FIPS-140 compliance. It is not assumed to be suitable for Workers Free until the actual CPU metric is measured.
+- The production hash format fixes the work factor; it does not accept a lower iteration count from a request or stored hash.
+- The benchmark helper accepts only 100,000, 300,000 and 600,000 iterations and is not used by login code.
+- The benchmark endpoint is disabled unless the `BENCHMARK_TOKEN` secret is configured. It is not an authentication route.
+- No login, invitation, TOTP enrollment, session or editor routes are enabled yet. They remain blocked until the 600,000-iteration derivation is measured on the actual Free Worker and its CPU-time metric is confirmed below the 10 ms limit. Wall-clock duration alone is not sufficient.
+
+## Security requirements before enabling authentication
+
 - Mandatory TOTP, encrypted TOTP seeds, one-time hashed recovery codes and enrollment confirmation.
 - Invitation tokens stored only as hashes; short expiry and one-time consumption.
 - Opaque high-entropy session cookies with `HttpOnly; Secure; SameSite=Strict`, rotation after authentication and privilege changes, server-side revocation and idle/absolute expiry.

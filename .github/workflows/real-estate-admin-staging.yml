@@ -1,0 +1,106 @@
+name: Deploy real-estate admin staging Worker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raskol-real-estate-admin-staging
+  cancel-in-progress: false
+jobs:
+  deploy:
+    name: Provision free D1 and deploy workers.dev staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate deployment secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BENCHMARK_TOKEN: ${{ secrets.BENCHMARK_TOKEN }}
+        run: |
+          test -n "$CF_TOKEN" || { echo "::error::Add CLOUDFLARE_API_TOKEN in repository Actions secrets."; exit 1; }
+          test -n "$CF_ACCOUNT" || { echo "::error::Add CLOUDFLARE_ACCOUNT_ID in repository Actions secrets."; exit 1; }
+          test -n "$BENCHMARK_TOKEN" || { echo "::error::Add BENCHMARK_TOKEN in repository Actions secrets."; exit 1; }
+      - name: Install Wrangler
+        run: npm install --no-save wrangler@4
+      - name: Find or create the staging D1 database and write temporary Wrangler config
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFile } from "node:fs/promises";
+          const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+          const headers = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, "Content-Type": "application/json" };
+          const endpoint = `https://api.cloudflare.com/client/v4/accounts/${account}/d1/database`;
+          async function call(url, options = {}) {
+            const response = await fetch(url, { ...options, headers: { ...headers, ...(options.headers || {}) } });
+            const data = await response.json();
+            if (!response.ok || !data.success) throw new Error(`Cloudflare D1 API failed (${response.status}): ${JSON.stringify(data.errors || data.messages || [])}`);
+            return data.result;
+          }
+          const existing = await call(`${endpoint}?page=1&per_page=100`);
+          let database = existing.find(item => item.name === "raskol-real-estate-admin-staging");
+          if (!database) {
+            database = await call(endpoint, { method: "POST", body: JSON.stringify({ name: "raskol-real-estate-admin-staging" }) });
+          }
+          if (!database?.uuid) throw new Error("Cloudflare did not return a D1 database UUID.");
+          const config = [
+            'name = "raskol-real-estate-admin-staging"',
+            'main = "src/index.js"',
+            'compatibility_date = "2026-12-04"',
+            'workers_dev = true',
+            '',
+            '[vars]',
+            'SITE_ORIGIN = "https://hayferdahmer.github.io"',
+            '',
+            '[[d1_databases]]',
+            'binding = "DB"',
+            'database_name = "raskol-real-estate-admin-staging"',
+            `database_id = "${database.uuid}"`,
+            'migrations_dir = "migrations"',
+            ''
+          ].join("\n");
+          await writeFile("workers/real-estate-admin/wrangler.staging.toml", config, { mode: 0o600 });
+          await writeFile(process.env.GITHUB_OUTPUT, `database_id=${database.uuid}\n`, { flag: "a" });
+          console.log("Staging D1 is ready. Database ID is stored as a workflow output.");
+          NODE
+      - name: Apply D1 migrations to staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply DB --remote --config workers/real-estate-admin/wrangler.staging.toml
+      - name: Deploy Worker to workers.dev
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/real-estate-admin/wrangler.staging.toml
+      - name: Configure temporary benchmark secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BENCHMARK_TOKEN: ${{ secrets.BENCHMARK_TOKEN }}
+        run: printf '%s' "$BENCHMARK_TOKEN" | npx wrangler secret put BENCHMARK_TOKEN --config workers/real-estate-admin/wrangler.staging.toml
+      - name: Verify staging health
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'NODE'
+          const headers = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` };
+          const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/subdomain`, { headers });
+          const payload = await response.json();
+          if (!response.ok || !payload.success || !payload.result?.subdomain) {
+            throw new Error("Enable the free workers.dev subdomain in Cloudflare Dashboard, then rerun this workflow.");
+          }
+          const url = `https://raskol-real-estate-admin-staging.${payload.result.subdomain}.workers.dev`;
+          const health = await fetch(`${url}/api/admin/v1/health`);
+          const body = await health.json();
+          if (!health.ok || body.status !== "ready") throw new Error(`Staging health check failed: ${JSON.stringify(body)}`);
+          console.log(`Staging Worker healthy: ${url}`);
+          NODE

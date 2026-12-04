@@ -1,3 +1,5 @@
+import { benchmarkPbkdf2 } from "./security.js";
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store",
@@ -45,6 +47,50 @@ export default {
           "vary": "Origin",
         },
       });
+    }
+
+    if (url.pathname === "/__internal/benchmark/pbkdf2") {
+      if (!env.BENCHMARK_TOKEN) return json({ error: "not_found" }, 404, origin);
+      if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, origin);
+      const supplied = request.headers.get("Authorization") || "";
+      const expected = `Bearer ${env.BENCHMARK_TOKEN}`;
+      let mismatch = supplied.length ^ expected.length;
+      for (let i = 0; i < Math.max(supplied.length, expected.length); i += 1) {
+        mismatch |= (supplied.charCodeAt(i) || 0) ^ (expected.charCodeAt(i) || 0);
+      }
+      if (mismatch !== 0) return json({ error: "unauthorized" }, 401, origin);
+      if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+        return json({ error: "unsupported_media_type" }, 415, origin);
+      }
+      let rawBody;
+      try {
+        rawBody = await request.text();
+      } catch {
+        return json({ error: "invalid_json" }, 400, origin);
+      }
+      if (new TextEncoder().encode(rawBody).length > 128) {
+        return json({ error: "payload_too_large" }, 413, origin);
+      }
+      let body;
+      try {
+        body = JSON.parse(rawBody);
+      } catch {
+        return json({ error: "invalid_json" }, 400, origin);
+      }
+      const iterations = Number(body?.iterations);
+      const started = performance.now();
+      try {
+        const result = await benchmarkPbkdf2(iterations);
+        const elapsedMs = Math.round((performance.now() - started) * 100) / 100;
+        const response = json({ ...result, elapsed_ms: elapsedMs, note: "Check Cloudflare CPU time metrics; wall time is not CPU time." }, 200, origin);
+        response.headers.set("server-timing", `pbkdf2;dur=${elapsedMs}`);
+        return response;
+      } catch (error) {
+        if (error?.message === "unsupported_benchmark_iterations") {
+          return json({ error: "unsupported_iterations", allowed: [100000, 300000, 600000] }, 400, origin);
+        }
+        return json({ error: "benchmark_failed" }, 500, origin);
+      }
     }
 
     if (url.pathname === "/api/admin/v1/health" && request.method === "GET") {

@@ -1,0 +1,5 @@
+{
+  "name": "raskol-real-estate-admin-worker",
+  "private": true,
+  "type": "module"
+}
