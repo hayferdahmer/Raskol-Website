@@ -46,9 +46,17 @@ Do not deploy the example configuration as-is. The database ID is intentionally 
 
 GitHub Pages is hosted at `https://hayferdahmer.github.io/Raskol-Website/`; the browser Origin is `https://hayferdahmer.github.io`, not the full path.
 
-## Security requirements for the next implementation stage
+## Authentication implementation status
 
-- Argon2id password hashing with a reviewed implementation and explicit memory/time parameters.
+- Password hashing candidate: PBKDF2-HMAC-SHA-256, 600,000 iterations, 16-byte random salt, 256-bit output, plus a server-side pepper.
+- The 600,000-iteration candidate follows the OWASP PBKDF2 work factor published for environments requiring FIPS-140 compliance. It is not assumed to be suitable for Workers Free until the actual CPU metric is measured.
+- The production hash format fixes the work factor; it does not accept a lower iteration count from a request or stored hash.
+- The benchmark helper accepts only 100,000, 300,000 and 600,000 iterations and is not used by login code.
+- The benchmark endpoint is disabled unless the `BENCHMARK_TOKEN` secret is configured. It is not an authentication route.
+- No login, invitation, TOTP enrollment, session or editor routes are enabled yet. They remain blocked until the 600,000-iteration derivation is measured on the actual Free Worker and its CPU-time metric is confirmed below the 10 ms limit. Wall-clock duration alone is not sufficient.
+
+## Security requirements before enabling authentication
+
 - Mandatory TOTP, encrypted TOTP seeds, one-time hashed recovery codes and enrollment confirmation.
 - Invitation tokens stored only as hashes; short expiry and one-time consumption.
 - Opaque high-entropy session cookies with `HttpOnly; Secure; SameSite=Strict`, rotation after authentication and privilege changes, server-side revocation and idle/absolute expiry.
