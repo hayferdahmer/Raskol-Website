@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090709">
+<meta name="description" content="Каталог недвижимости Драгоса в мире РАСКОЛ. Статусы объектов, характеристики и расположение на карте.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/atmosphere.css">
+<link rel="stylesheet" href="../assets/css/world.css">
+<link rel="stylesheet" href="../assets/css/brand.css">
+<link rel="stylesheet" href="../assets/css/site-ui.css">
+<link rel="stylesheet" href="../assets/css/real-estate.css">
+<title>Недвижимость Драгоса · РАСКОЛ</title>
+</head>
+<body>
+<a class="rsk-skip-link" href="#main-content">Перейти к содержимому</a>
+<div class="world-shell re-shell">
+<header class="world-top">
+<a class="world-brand" href="../index.html"><img class="rsk-brand-crest" src="../assets/images/raskol-crest.webp" alt="Герб РАСКОЛА" width="42" height="48"><span class="rsk-brand-copy">РАСКОЛ<small>ДВЕ КОРОНЫ</small></span></a>
+<nav class="world-nav" aria-label="Основная навигация">
+<a href="../world/index.html">Мир</a><a href="../factions/index.html">Короны</a><a href="../systems/index.html">Экосистема</a><a href="../map/index.html">Карта</a><a href="../media/index.html">Медиа</a>
+</nav>
+</header>
+<main id="main-content">
+<section class="world-hero re-hero">
+<div class="world-eyebrow">Драгос · Недвижимость</div>
+<h1>Каталог владений</h1>
+<div class="world-rule"></div>
+<p>Дома, усадьбы и другие объекты Драгоса. Изучай характеристики, проверяй статус и расположение. Приобретение и передача собственности происходят только в игре.</p>
+<div class="re-hero-meta"><span>Публичный каталог</span><span>Игровые статусы · Редакционные описания</span></div>
+</section>
+<section class="world-section re-catalog" aria-labelledby="re-catalog-title">
+<div class="world-section-head re-heading"><div><span class="world-kicker">Реестр Драгоса</span><h2 id="re-catalog-title">Объекты недвижимости</h2></div><p id="re-count" aria-live="polite">Загрузка каталога…</p></div>
+<div class="re-toolbar">
+<label class="re-search"><span>Поиск</span><input id="re-search" type="search" placeholder="Название или описание" autocomplete="off"></label>
+<label><span>Категория</span><select id="re-category"><option value="">Все категории</option></select></label>
+<label><span>Статус</span><select id="re-status"><option value="">Все статусы</option><option value="free">Свободно</option><option value="occupied">Занято</option><option value="for-sale">На продаже</option></select></label>
+<button class="re-reset" id="re-reset" type="button">Сбросить</button>
+</div>
+<div class="re-layout">
+<div class="re-grid" id="re-grid" aria-live="polite"><div class="re-empty"><span class="re-empty-mark">✧</span><h3>Загружаем реестр</h3><p>Получаем актуальные публичные сведения об объектах.</p></div></div>
+<aside class="re-map-card">
+<div class="re-map-symbol" aria-hidden="true">⌖</div><span class="world-kicker">Карта города</span><h3>Драгос</h3>
+<p>Местоположение объектов будет открываться на BlueMap после подключения карты по отдельному HTTPS-адресу.</p>
+<a href="../map/index.html">О карте мира ↗</a>
+<span class="re-map-state">Интерактивная карта пока не подключена</span>
+</aside>
+</div>
+</section>
+<section class="re-purchase-note">
+<div><span class="world-kicker">Приобретение недвижимости</span><h2>Собственность меняется только в игре</h2><p>Сайт не принимает оплату и не выполняет покупку, продажу или передачу объектов. Когда объект выставлен на продажу, здесь отображается его игровая цена. Условия и завершение сделки проверяются в Minecraft.</p></div>
+<div class="re-purchase-seal">R<br><small>RASKOL</small></div>
+</section>
+</main>
+<footer class="world-footer"><span>РАСКОЛ · ДВЕ КОРОНЫ</span><span><a href="../index.html">Главная</a>　·　<a href="../map/index.html">Карта</a>　·　<a href="../rules.html">Правила</a></span></footer>
+</div>
+<script src="../assets/js/atmosphere.js" defer></script>
+<script src="../assets/js/site-ui.js" defer></script>
+<script src="../assets/js/real-estate.js" defer></script>
+</body></html>
