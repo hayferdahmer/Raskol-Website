@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "raskol-real-estate-admin",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-04",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://hayferdahmer.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "raskol-real-estate-admin",
+      "database_id": "SET_AFTER_CREATING_D1_DATABASE",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
