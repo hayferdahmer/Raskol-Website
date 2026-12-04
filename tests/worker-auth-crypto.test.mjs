@@ -48,3 +48,10 @@ test("SHA-256 token digest is deterministic", async () => {
   assert.equal(await sha256Base64Url("token"), await sha256Base64Url("token"));
   assert.notEqual(await sha256Base64Url("token"), await sha256Base64Url("other"));
 });
+
+test("Worker entrypoint is a valid ES module and keeps auth routes disabled", async () => {
+  const response = await worker.fetch(new Request("https://worker.example/api/admin/v1/login", { method: "POST" }), {}, {});
+  assert.equal(response.status, 404);
+  const payload = await response.json();
+  assert.equal(payload.error, "not_found");
+});
