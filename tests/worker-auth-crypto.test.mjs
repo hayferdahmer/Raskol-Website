@@ -34,8 +34,20 @@ test("password hash parser rejects altered work factors and malformed encodings"
 test("TOTP secret generation and RFC 6238 SHA-1 test vector", async () => {
   const secret = createTotpSecret();
   assert.match(secret, /^[A-Z2-7]+$/);
-  assert.equal(await verifyTotp("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", "287082", 59_000, 0), true);
-  assert.equal(await verifyTotp("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", "287083", 59_000, 0), false);
+  const rfcSecret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+  const vectors = [
+    [59_000, "287082"],
+    [1_111_111_109_000, "081804"],
+    [1_111_111_111_000, "050471"],
+    [1_234_567_890_000, "005924"],
+    [2_000_000_000_000, "279037"],
+    [20_000_000_000_000, "353130"],
+  ];
+  for (const [timestamp, code] of vectors) {
+    assert.equal(await verifyTotp(rfcSecret, code, timestamp, 0), true, `RFC 6238 vector at ${timestamp}`);
+  }
+  assert.equal(await verifyTotp(rfcSecret, "287083", 59_000, 0), false);
+  assert.equal(await verifyTotp(rfcSecret, "287082", 59_000 + 30_000, 1), true);
 });
 
 test("TOTP encryption binds ciphertext to its user ID", async () => {
@@ -55,4 +67,13 @@ test("Worker entrypoint is a valid ES module and keeps auth routes disabled", as
   assert.equal(response.status, 404);
   const payload = await response.json();
   assert.equal(payload.error, "not_found");
+});
+
+test("Worker protects CORS, keeps benchmark hidden and reports unbound D1", async () => {
+  const forbidden = await worker.fetch(new Request("https://worker.example/api/admin/v1/health", { headers: { Origin: "https://evil.example" } }), { SITE_ORIGIN: "https://hayferdahmer.github.io" }, {});
+  assert.equal(forbidden.status, 403);
+  const hiddenBenchmark = await worker.fetch(new Request("https://worker.example/__internal/benchmark/pbkdf2", { method: "POST" }), {}, {});
+  assert.equal(hiddenBenchmark.status, 404);
+  const noDatabase = await worker.fetch(new Request("https://worker.example/api/admin/v1/health"), {}, {});
+  assert.equal(noDatabase.status, 503);
 });
