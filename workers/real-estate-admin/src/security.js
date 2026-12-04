@@ -139,7 +139,8 @@ async function totpAt(secret, counter) {
 }
 
 export async function verifyTotp(secret, code, now = Date.now(), window = 1) {
-  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return false;
+  if (typeof code !== "string" || !/^\d{6}$/.test(code) ||
+      !Number.isFinite(now) || now < 0 || !Number.isInteger(window) || window < 0 || window > 2) return false;
   const counter = Math.floor(now / 30_000);
   for (let delta = -window; delta <= window; delta += 1) {
     const expected = await totpAt(secret, counter + delta);
