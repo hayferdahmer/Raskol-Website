@@ -1,0 +1,51 @@
+/* Каталог недвижимости — локальные стили страницы. */
+.re-shell{max-width:1320px}
+.re-hero{padding-bottom:46px}
+.re-hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;color:var(--rsk-color-muted,#8d7d80);font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.re-hero-meta span+span:before{content:"·";margin-right:12px;color:var(--rsk-color-gold,#c7a477)}
+.re-catalog{padding-top:30px}
+.re-heading{align-items:end}
+.re-heading>p{max-width:240px;text-align:right;font-size:12px}
+.re-toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(150px,.8fr) minmax(150px,.8fr) auto;gap:12px;align-items:end;margin:26px 0 22px;padding:16px;border:1px solid rgba(193,126,137,.18);background:rgba(18,12,15,.76)}
+.re-toolbar label{display:grid;gap:7px;color:var(--rsk-color-muted,#8d7d80);font:600 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.re-toolbar input,.re-toolbar select{width:100%;min-height:44px;padding:0 12px;border:1px solid rgba(193,126,137,.25);border-radius:2px;background:#100c0f;color:var(--rsk-color-silk,#e8ddda);font:14px Inter,sans-serif}
+.re-toolbar input:focus,.re-toolbar select:focus{outline:2px solid var(--rsk-color-rose-metal,#c17e89);outline-offset:2px}
+.re-reset{min-height:44px;padding:0 17px;border:1px solid rgba(199,164,119,.38);background:transparent;color:var(--rsk-color-gold,#c7a477);font:600 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.re-reset:hover{background:rgba(199,164,119,.08)}
+.re-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.re-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.re-card{min-width:0;overflow:hidden;border:1px solid rgba(193,126,137,.2);background:linear-gradient(145deg,rgba(31,21,25,.96),rgba(13,10,12,.98));transition:border-color .2s,transform .2s}
+.re-card:hover{border-color:rgba(193,126,137,.52);transform:translateY(-2px)}
+.re-card-image{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 75%,rgba(112,44,57,.28),transparent 62%),linear-gradient(135deg,#21171b,#0b090a);overflow:hidden}
+.re-card-image img{width:100%;height:100%;object-fit:cover;display:block}
+.re-image-placeholder{height:100%;display:grid;place-items:center;color:rgba(199,164,119,.48);font:46px Georgia,serif}
+.re-status{position:absolute;left:12px;top:12px;padding:7px 9px;background:rgba(9,7,9,.88);border:1px solid rgba(232,221,218,.18);color:#e8ddda;font:600 9px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.re-status[data-status="free"]{color:#a8c6a8;border-color:rgba(168,198,168,.35)}
+.re-status[data-status="for-sale"]{color:#d8b47e;border-color:rgba(216,180,126,.4)}
+.re-card-body{padding:15px 16px 16px}
+.re-card-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.re-card h3{margin:0;color:var(--rsk-color-silk,#e8ddda);font:600 24px/1.05 "Cormorant Garamond",Georgia,serif}
+.re-category{margin-top:6px;color:var(--rsk-color-muted,#8d7d80);font:600 9px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.re-description{margin:12px 0 14px;color:var(--rsk-color-mist,#b9a9a8);font:13px/1.55 Inter,sans-serif}
+.re-card-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:11px;border-top:1px solid rgba(193,126,137,.13);color:var(--rsk-color-muted,#8d7d80);font:11px Inter,sans-serif}
+.re-price{color:var(--rsk-color-gold,#c7a477);font-weight:700}
+.re-card-link{color:var(--rsk-color-rose-metal,#c17e89);text-decoration:none;white-space:nowrap}
+.re-card-link:hover{text-decoration:underline}
+.re-empty{grid-column:1/-1;min-height:250px;display:grid;align-content:center;justify-items:center;padding:36px;border:1px dashed rgba(193,126,137,.24);text-align:center}
+.re-empty-mark{color:var(--rsk-color-gold,#c7a477);font:36px Georgia,serif}
+.re-empty h3{margin:12px 0 6px;color:var(--rsk-color-silk,#e8ddda);font:600 28px "Cormorant Garamond",Georgia,serif}
+.re-empty p{max-width:430px;margin:0;color:var(--rsk-color-muted,#8d7d80);font:13px/1.6 Inter,sans-serif}
+.re-map-card{position:sticky;top:20px;min-height:300px;padding:20px;border:1px solid rgba(193,126,137,.2);background:radial-gradient(ellipse at 50% 28%,rgba(112,44,57,.2),transparent 55%),#100c0f}
+.re-map-symbol{margin-bottom:28px;color:var(--rsk-color-gold,#c7a477);font:42px Georgia,serif}
+.re-map-card h3{margin:8px 0;color:var(--rsk-color-silk,#e8ddda);font:600 30px "Cormorant Garamond",Georgia,serif}
+.re-map-card p{color:var(--rsk-color-mist,#b9a9a8);font:12px/1.65 Inter,sans-serif}
+.re-map-card>a{display:inline-block;margin-top:8px;color:var(--rsk-color-rose-metal,#c17e89);font:600 11px Inter,sans-serif;text-decoration:none}
+.re-map-state{display:block;margin-top:24px;padding-top:12px;border-top:1px solid rgba(193,126,137,.15);color:var(--rsk-color-muted,#8d7d80);font:10px/1.5 Inter,sans-serif}
+.re-purchase-note{display:flex;justify-content:space-between;gap:24px;align-items:center;margin:28px 0 50px;padding:24px 28px;border:1px solid rgba(199,164,119,.2);background:linear-gradient(110deg,rgba(45,27,32,.65),rgba(15,11,13,.8))}
+.re-purchase-note h2{margin:8px 0;color:var(--rsk-color-silk,#e8ddda);font:600 30px/1.05 "Cormorant Garamond",Georgia,serif}
+.re-purchase-note p{max-width:760px;margin:0;color:var(--rsk-color-mist,#b9a9a8);font:12px/1.7 Inter,sans-serif}
+.re-purchase-seal{flex:0 0 68px;width:68px;height:68px;display:grid;place-content:center;border:1px solid rgba(199,164,119,.38);border-radius:50%;color:var(--rsk-color-gold,#c7a477);text-align:center;font:28px Georgia,serif}
+.re-purchase-seal small{font:6px Inter,sans-serif;letter-spacing:.12em}
+@media(max-width:900px){.re-layout{grid-template-columns:1fr}.re-map-card{position:static;min-height:0}.re-map-symbol{margin-bottom:12px}}
+@media(max-width:620px){.re-toolbar{grid-template-columns:1fr 1fr}.re-search{grid-column:1/-1}.re-reset{grid-column:1/-1}.re-grid{grid-template-columns:1fr}.re-heading{display:block}.re-heading>p{text-align:left}.re-purchase-note{padding:19px;align-items:flex-start}.re-purchase-seal{flex-basis:52px;width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.re-card{transition:none}.re-card:hover{transform:none}}
