@@ -5,7 +5,7 @@ const PASSWORD_HASH_PREFIX = "pbkdf2-sha256";
 function toBase64Url(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 function fromBase64Url(value) {
@@ -139,7 +139,7 @@ async function totpAt(secret, counter) {
 }
 
 export async function verifyTotp(secret, code, now = Date.now(), window = 1) {
-  if (typeof code !== "string" || !/^\\d{6}$/.test(code)) return false;
+  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return false;
   const counter = Math.floor(now / 30_000);
   for (let delta = -window; delta <= window; delta += 1) {
     const expected = await totpAt(secret, counter + delta);
