@@ -53,12 +53,12 @@ GitHub Pages is hosted at `https://hayferdahmer.github.io/Raskol-Website/`; the 
 The repository includes two manual GitHub Actions workflows:
 
 1. `.github/workflows/real-estate-admin-staging.yml` creates or reuses the free D1 database, applies the SQL migration, deploys the Worker to `workers.dev`, configures the temporary benchmark secret and checks the health endpoint.
-2. `.github/workflows/real-estate-admin-benchmark.yml` sends one request at each of 100,000, 300,000 and 600,000 PBKDF2 iterations, with separate analytics windows. It records UTC timestamps and response wall time; the CPU decision must be made from Cloudflare Metrics.
+2. `.github/workflows/real-estate-admin-benchmark.yml` sends one request at each of 100,000, 300,000 and 600,000 PBKDF2 iterations, with separate analytics windows, then queries Cloudflare GraphQL for CPU P50/P99. It does not use wall-clock response time for the decision. A candidate passes only with request data, no invocation errors, sample interval ≤ 1 and CPU P99 below 10 ms.
 
 Before running either workflow:
 
 - Enable the free `workers.dev` subdomain in Cloudflare Dashboard → Workers & Pages.
-- Create a Cloudflare API token with Account permissions: **Workers Scripts: Edit**, **D1: Edit**, and **Account Settings: Read**. Do not use a Global API Key.
+- Create a Cloudflare API token with Account permissions: **Workers Scripts: Edit**, **D1: Edit**, and **Account Settings: Read**, and **Account Analytics: Read** for the GraphQL CPU metrics. Do not use a Global API Key.
 - In GitHub repository Settings → Secrets and variables → Actions, add:
   - `CLOUDFLARE_API_TOKEN` — the API token above;
   - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account ID;
@@ -66,7 +66,7 @@ Before running either workflow:
 - Run Actions → Deploy real-estate admin staging Worker → Run workflow.
 - After the deployment succeeds, run Actions → Benchmark PBKDF2 on Workers Free → Run workflow.
 
-The staging workflow provisions only the named staging D1 database and the named staging Worker. It does not configure a custom domain, paid service, production authentication or public-site API integration. The generated Wrangler config is temporary and is not committed.
+The staging workflow provisions only the named staging D1 database and the named staging Worker. It does not configure a custom domain, paid service, production authentication or public-site API integration. The generated Wrangler config is temporary and is not committed. The benchmark workflow queries the Cloudflare Workers Invocations Adaptive dataset; see the [official Workers Metrics GraphQL guide](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/) and [Analytics token permissions](https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/api-token-auth/).
 
 After the measurement, remove the `BENCHMARK_TOKEN` secret from Cloudflare Worker settings and GitHub repository secrets. Keep the staging Worker and D1 only if you want to continue using them; delete them from Cloudflare Dashboard if you do not.
 
