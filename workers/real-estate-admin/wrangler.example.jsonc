@@ -3,6 +3,7 @@
   "name": "raskol-real-estate-admin",
   "main": "src/index.js",
   "compatibility_date": "2026-12-04",
+  "workers_dev": true,
   "observability": {
     "enabled": true
   },
