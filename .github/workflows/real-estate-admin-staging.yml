@@ -102,6 +102,5 @@ jobs:
           const health = await fetch(`${url}/api/admin/v1/health`);
           const body = await health.json();
           if (!health.ok || body.status !== "ready") throw new Error(`Staging health check failed: ${JSON.stringify(body)}`);
-          await fetch(process.env.GITHUB_STEP_SUMMARY ? process.env.GITHUB_STEP_SUMMARY : "/dev/null", { method: "POST" }).catch(() => {});
           console.log(`Staging Worker healthy: ${url}`);
           NODE
